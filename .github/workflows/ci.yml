@@ -33,6 +33,7 @@ jobs:
           gnuradio-config-info --version
       - name: Configure and build
         run: |
+          git config --global --add safe.directory '*'
           git submodule update --init --recursive
           rm -rf build
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local
