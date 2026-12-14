@@ -34,6 +34,7 @@ jobs:
       - name: Configure and build
         run: |
           git submodule update --init --recursive
+          rm -rf build
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local
           cmake --build build -j"$(nproc)"
           cmake --install build
